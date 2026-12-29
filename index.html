@@ -43,6 +43,9 @@ body.host .opt:disabled{opacity:1;color:#222}
 body.host .opt.right{background:#7bf1a8;border:4px solid #06d6a0}
 .opt b{background:linear-gradient(135deg,#b83a7a,#f0762b)}
 .code{color:#ffd166;text-shadow:0 4px 0 rgba(0,0,0,.3)}
+
+.blocktitle{display:inline-block;background:rgba(0,0,0,.35);color:#ffd166;font-weight:900;letter-spacing:.04em;
+ padding:5px 16px;border-radius:99px;font-size:19px;margin:0 0 8px;text-transform:uppercase}
 /* foco del mando: amarillo grande, se ve desde el sofá */
 button:focus,input:focus,.pick:focus{outline:6px solid #ffd400 !important;outline-offset:3px;box-shadow:0 0 0 4px #2b1055,0 12px 30px rgba(0,0,0,.5);transform:scale(1.03);position:relative;z-index:3}
 .pick{transition:transform .12s}button{transition:transform .12s}
@@ -64,20 +67,21 @@ body.host .card{margin:0;padding:12px 18px}
 body.host .grid{grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:10px}
 body.host .player{padding:8px 4px}
 body.host .player img,body.host .avatar{width:52px;height:52px;border-width:4px}
-body.host .player .name{font-size:20px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.host .player .name{font-size:16px;margin-top:2px;white-space:normal;line-height:1.05}
 body.host .score,body.host .done,body.host .wait{font-size:19px}
 .lobby{display:grid;grid-template-columns:390px 1fr;gap:16px;flex:1;min-height:0}
-.lobby .qr img{width:206px;height:206px}
+.lobby .qr img{width:194px;height:194px}
 .lobby .code{font-size:58px;line-height:1.05}
-.lobby .right{display:flex;flex-direction:column;gap:10px;min-height:0}
+.lobby .right{display:flex;flex-direction:column;gap:8px;min-height:0}
 .modes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.modes button{margin:0;font-size:21px;padding:9px 8px;min-height:54px}
+.modes button{margin:0;font-size:20px;padding:7px 8px;min-height:50px}
 .rounds{display:flex;gap:10px;justify-content:center;align-items:center}
 .rounds button{margin:0;min-width:92px;font-size:24px}
 .startbtn{font-size:30px !important;padding:13px 50px !important;min-height:66px}
 .stage{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px}
 .stage .grow{flex:1;display:flex;flex-direction:column;justify-content:center}
-body.host .opt{font-size:26px;padding:13px 20px;margin:7px 0}
+body.host .opt{font-size:25px;padding:11px 20px;margin:6px 0}
+body.host .stage .player img{width:44px;height:44px}
 body.host .pill{font-size:20px}
 @media(min-width:1500px){
  body.host h1{font-size:48px}body.host h2{font-size:42px}body.host .sub{font-size:29px}
@@ -305,31 +309,31 @@ function renderHost(){
  var head='<h1>🎉 ¿Qué haría…?</h1>';
  if(H.phase=='lobby'){
   app.innerHTML=head+'<div class="lobby">'
-  +'<div class="card center"><p class="sub" style="margin:4px 0 10px">Escanead con el móvil o la tablet y elegid vuestro avatar</p><div class="qr"><img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data='+encodeURIComponent(url)+'" alt="QR"></div><div class="code">'+H.code+'</div><p class="sub" style="font-size:19px;margin:2px 0">o entrad con este código</p>'+RESTART+'</div>'
-  +'<div class="right"><div class="card"><h2>Jugadores ('+H.players.length+')</h2>'+(H.players.length?playersHtml(H.players):'<p class="sub">Esperando a que entréis…</p>')+'</div>'
-  +'<div class="card center"><h2>Modo</h2><div class="modes">'+MODES.map(function(m){return '<button class="'+(H.mode==m[0]?'':'sec')+'" data-fkey="mode-'+m[0]+'" onclick="setMode(\''+m[0]+'\')">'+(H.mode==m[0]?'✓ ':'')+m[1]+'</button>'}).join('')+'</div>'
-  +'<h2>Rondas</h2><div class="rounds">'+[6,12,18].map(function(r){return '<button class="'+(H.rounds==r?'':'sec')+'" data-fkey="rounds-'+r+'" onclick="setRounds('+r+')">'+(H.rounds==r?'✓ ':'')+r+'</button>'}).join('')+'</div>'
+  +'<div class="card center"><p class="blocktitle">📷 Entrad escaneando</p><p class="sub" style="margin:2px 0 8px;font-size:21px">Con el móvil o la tablet, y elegid vuestro avatar</p><div class="qr"><img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data='+encodeURIComponent(url)+'" alt="QR"></div><div class="code">'+H.code+'</div><p class="sub" style="font-size:19px;margin:2px 0">o entrad con este código</p>'+RESTART+'</div>'
+  +'<div class="right"><div class="card"><p class="blocktitle">👥 Jugadores ('+H.players.length+')</p>'+(H.players.length?playersHtml(H.players):'<p class="sub">Esperando a que entréis…</p>')+'</div>'
+  +'<div class="card center"><p class="blocktitle">🎲 Modo de juego</p><div class="modes">'+MODES.map(function(m){return '<button class="'+(H.mode==m[0]?'':'sec')+'" data-fkey="mode-'+m[0]+'" onclick="setMode(\''+m[0]+'\')">'+(H.mode==m[0]?'✓ ':'')+m[1]+'</button>'}).join('')+'</div></div>'
+  +'<div class="card center"><p class="blocktitle">🔁 Rondas</p><div class="rounds">'+[6,12,18].map(function(r){return '<button class="'+(H.rounds==r?'':'sec')+'" data-fkey="rounds-'+r+'" onclick="setRounds('+r+')">'+(H.rounds==r?'✓ ':'')+r+'</button>'}).join('')+'</div>'
   +'<p style="margin:12px 0 2px"><button class="alt startbtn" data-focus="1" data-fkey="start" '+(H.players.length<3?'disabled':'')+' onclick="startGame()">▶ Empezar</button></p>'
   +(H.players.length<3?'<p class="sub" style="font-size:20px;margin:2px">Hacen falta al menos 3 jugadores</p>':'')
   +'</div></div></div>';
  }else if(H.phase=='guess'||H.phase=='truth'){
   var t=H.players.filter(function(p){return p.key==H.target})[0];
-  app.innerHTML=head+'<div class="stage"><div class="card center grow"><p class="pill">Ronda '+H.round+' de '+H.rounds+'</p><h2>Se habla de…</h2><div><img class="avatar" style="width:118px;height:118px" src="'+AV[t.key]+'"></div><h2>'+esc(t.name)+'</h2><p class="sub">'+(H.phase=='guess'?'Los demás contestáis en vuestro móvil. '+esc(t.name)+' todavía no sabe la pregunta.':'Todos han contestado. Ahora '+esc(t.name)+' marca en su móvil lo que haría de verdad.')+'</p></div><div class="card">'+playersHtml(H.players,function(p){return p.key==H.target?'<div class="wait">🤫 esperando</div>':(H.guesses[p.key]!=null?'<div class="done">✅ ya ha contestado</div>':'<div class="wait">pensando…</div>')})+'</div></div>';
+  app.innerHTML=head+'<div class="stage"><div class="card center grow"><p class="blocktitle">🎯 Se habla de</p><p class="pill">Ronda '+H.round+' de '+H.rounds+'</p><h2>Se habla de…</h2><div><img class="avatar" style="width:118px;height:118px" src="'+AV[t.key]+'"></div><h2>'+esc(t.name)+'</h2><p class="sub">'+(H.phase=='guess'?'Los demás contestáis en vuestro móvil. '+esc(t.name)+' todavía no sabe la pregunta.':'Todos han contestado. Ahora '+esc(t.name)+' marca en su móvil lo que haría de verdad.')+'</p></div><div class="card">'+playersHtml(H.players,function(p){return p.key==H.target?'<div class="wait">🤫 esperando</div>':(H.guesses[p.key]!=null?'<div class="done">✅ ya ha contestado</div>':'<div class="wait">pensando…</div>')})+'</div></div>';
  }else if(H.phase=='reveal'){
   var t2=H.players.filter(function(p){return p.key==H.target})[0];
-  app.innerHTML=head+'<div class="stage"><div class="card grow"><p class="pill">Ronda '+H.round+' de '+H.rounds+'</p><h2>'+esc(H.q.stem)+'</h2>'+H.q.options.map(function(o,i){var who=H.players.filter(function(p){return H.guesses[p.key]==i}).map(function(p){return p.name}).join(', ');return '<button class="opt '+(i==H.truth?'right':'')+'" disabled><b>'+'ABC'[i]+'</b>'+esc(o)+(i==H.truth?' ✅ lo que haría '+esc(t2.name):'')+(who?'<small style="display:block;font-size:19px">Dijeron esto: '+esc(who)+'</small>':'')+'</button>'}).join('')
+  app.innerHTML=head+'<div class="stage"><div class="card grow"><p class="blocktitle">❓ La pregunta y las respuestas</p><p class="pill">Ronda '+H.round+' de '+H.rounds+'</p><h2>'+esc(H.q.stem)+'</h2>'+H.q.options.map(function(o,i){var who=H.players.filter(function(p){return H.guesses[p.key]==i}).map(function(p){return p.name}).join(', ');return '<button class="opt '+(i==H.truth?'right':'')+'" disabled><b>'+'ABC'[i]+'</b>'+esc(o)+(i==H.truth?' ✅ lo que haría '+esc(t2.name):'')+(who?'<small style="display:block;font-size:19px">Dijeron esto: '+esc(who)+'</small>':'')+'</button>'}).join('')
   +playersHtml(H.players,function(p){return '<div class="score">⭐ '+(H.scores[p.key]||0)+'</div>'})+'<p class="center" style="margin:8px 0 0"><button class="alt startbtn" data-focus="1" data-fkey="next" onclick="nextRound()">Siguiente ronda ▶</button></p></div></div>';
  }else if(H.phase=='impword'){
   var st=H.players.filter(function(p){return p.key==H.starter})[0];
-  app.innerHTML=head+'<div class="stage"><div class="card center grow"><p class="pill">Ronda '+H.round+' de '+H.rounds+'</p><h2>🕵️ El impostor</h2><p class="sub">Categoría: <b>'+esc(H.category)+'</b></p><p class="sub">Mirad vuestro móvil en secreto. Empieza hablando <b>'+esc(st.name)+'</b>: decid una pista por turnos sin decir la palabra.</p><p><button class="alt startbtn" data-focus="1" data-fkey="vote" onclick="startVote()">A votar 🗳️</button></p></div><div class="card">'+playersHtml(H.players)+'</div></div>';
+  app.innerHTML=head+'<div class="stage"><div class="card center grow"><p class="blocktitle">🕵️ El impostor</p><p class="pill">Ronda '+H.round+' de '+H.rounds+'</p><h2>🕵️ El impostor</h2><p class="sub">Categoría: <b>'+esc(H.category)+'</b></p><p class="sub">Mirad vuestro móvil en secreto. Empieza hablando <b>'+esc(st.name)+'</b>: decid una pista por turnos sin decir la palabra.</p><p><button class="alt startbtn" data-focus="1" data-fkey="vote" onclick="startVote()">A votar 🗳️</button></p></div><div class="card">'+playersHtml(H.players)+'</div></div>';
  }else if(H.phase=='impvote'){
-  app.innerHTML=head+'<div class="stage"><div class="card center grow"><h2>🗳️ Votad en vuestro móvil</h2><p class="sub">¿Quién es el impostor?</p></div><div class="card">'+playersHtml(H.players,function(p){return H.votes[p.key]?'<div class="done">✅ ya ha votado</div>':'<div class="wait">votando…</div>'})+'</div></div>';
+  app.innerHTML=head+'<div class="stage"><div class="card center grow"><p class="blocktitle">🗳️ La votación</p><h2>Votad en vuestro móvil</h2><p class="sub">¿Quién es el impostor?</p></div><div class="card">'+playersHtml(H.players,function(p){return H.votes[p.key]?'<div class="done">✅ ya ha votado</div>':'<div class="wait">votando…</div>'})+'</div></div>';
  }else if(H.phase=='impguess'||H.phase=='impreveal'){
   var imp=H.players.filter(function(p){return p.key==H.impostor})[0];
   app.innerHTML=head+'<div class="stage"><div class="card center grow"><h2>'+(H.caught?'🎉 ¡Impostor descubierto!':'😈 ¡El impostor se ha escapado!')+'</h2><div><img class="avatar" style="width:112px;height:112px" src="'+AV[imp.key]+'"></div><h2>'+esc(imp.name)+'</h2><p class="sub">La palabra era <b>'+esc(H.word)+'</b></p>'+(H.phase=='impguess'?'<p class="sub">'+esc(imp.name)+' puede robar 2 puntos si acierta la palabra en su móvil…</p>':'<p><button class="alt startbtn" data-focus="1" data-fkey="next" onclick="nextRound()">Siguiente ronda ▶</button></p>')+'</div><div class="card">'+playersHtml(H.players,function(p){return '<div class="score">⭐ '+(H.scores[p.key]||0)+'</div>'})+'</div></div>';
  }else if(H.phase=='final'){
   var sorted=H.players.slice().sort(function(a,b){return H.scores[b.key]-H.scores[a.key]});
-  app.innerHTML=head+'<div class="stage"><div class="card center grow"><h2>🏆 Final</h2>'+playersHtml(sorted,function(p){return '<div class="score">⭐ '+(H.scores[p.key]||0)+'</div>'})+'<p><button class="alt startbtn" data-focus="1" data-fkey="again" onclick="startGame()">Otra partida</button> <button class="sec" data-fkey="change" onclick="H.phase=\'lobby\';broadcast();renderHost()">Cambiar modo</button></p>'+RESTART+'</div></div>';
+  app.innerHTML=head+'<div class="stage"><div class="card center grow"><p class="blocktitle">🏆 Puntos finales</p><h2>Final</h2>'+playersHtml(sorted,function(p){return '<div class="score">⭐ '+(H.scores[p.key]||0)+'</div>'})+'<p><button class="alt startbtn" data-focus="1" data-fkey="again" onclick="startGame()">Otra partida</button> <button class="sec" data-fkey="change" onclick="H.phase=\'lobby\';broadcast();renderHost()">Cambiar modo</button></p>'+RESTART+'</div></div>';
  }
 }
 /* ---------- MÓVIL QUE ENTRA ---------- */
