@@ -3,13 +3,88 @@
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(160deg,#2b1055,#7597de);color:#fff;min-height:100dvh}
 .wrap{max-width:1180px;margin:0 auto;padding:18px}h1{font-size:clamp(30px,6vw,64px);margin:8px 0;text-align:center}h2{font-size:clamp(24px,4vw,44px);text-align:center;margin:10px 0}.sub{text-align:center;opacity:.92;font-size:clamp(16px,2.4vw,24px)}
 .card{background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.25);border-radius:24px;padding:18px;margin:14px 0;backdrop-filter:blur(4px)}
-button{font:inherit;font-weight:700;border:0;border-radius:18px;padding:16px 20px;margin:6px;background:#ffd166;color:#331a00;cursor:pointer;font-size:clamp(17px,2.4vw,24px)}button.sec{background:#fff;color:#2b1055}button.alt{background:#06d6a0;color:#003b2c}button:disabled{opacity:.35}button:focus{outline:5px solid #fff;outline-offset:2px}
+button{font:inherit;font-weight:700;border:0;border-radius:18px;padding:16px 20px;margin:6px;background:#ffd166;color:#331a00;cursor:pointer;font-size:clamp(17px,2.4vw,24px)}button.sec{background:#fff;color:#2b1055}button.alt{background:#06d6a0;color:#003b2c}button:disabled{opacity:.35}
 .big{display:block;width:100%;text-align:left}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}.center{text-align:center}
 .player{text-align:center;background:rgba(0,0,0,.18);border-radius:20px;padding:12px}.player img,.avatar{width:110px;height:110px;border-radius:50%;object-fit:cover;border:5px solid #fff}.player .name{font-size:22px;font-weight:800;margin-top:6px}.done{color:#7CFC9A;font-weight:800}.wait{opacity:.75}
 .pick{background:rgba(255,255,255,.92);color:#222;border-radius:20px;padding:12px;text-align:center;cursor:pointer;border:5px solid transparent}.pick.sel{border-color:#06d6a0}.pick.taken{opacity:.35;pointer-events:none}.pick img{width:104px;height:104px;border-radius:50%;object-fit:cover}
 .code{font-size:clamp(44px,9vw,96px);letter-spacing:.18em;font-weight:900;text-align:center}.qr{background:#fff;padding:12px;border-radius:18px;display:inline-block}.qr img{width:min(300px,70vw);height:auto;display:block}
 .opt{display:block;width:100%;text-align:left;background:#fff;color:#222;margin:10px 0}.opt b{background:#6a4c93;color:#fff;border-radius:50%;padding:4px 12px;margin-right:10px}.opt.right{background:#b8f7c9}.opt.mine{outline:5px solid #ffd166}
 input{font:inherit;font-size:22px;padding:14px;border-radius:14px;border:0;width:min(420px,90%);text-align:center}.score{font-size:20px}.secret{font-size:clamp(34px,8vw,72px);font-weight:900;text-align:center;margin:24px 0}.pill{display:inline-block;background:rgba(0,0,0,.25);padding:6px 14px;border-radius:99px;margin:4px}
+
+
+/* ===== simpática y con colores chulos ===== */
+body{background:linear-gradient(150deg,#2b1055 0%,#5b2a86 42%,#b83a7a 78%,#f0762b 130%) fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.55;
+ background:
+ radial-gradient(circle 7px at 6% 12%,#ffd166 98%,transparent),radial-gradient(circle 5px at 16% 82%,#06d6a0 98%,transparent),
+ radial-gradient(circle 6px at 88% 16%,#4cc9f0 98%,transparent),radial-gradient(circle 5px at 94% 70%,#ffd166 98%,transparent),
+ radial-gradient(circle 4px at 78% 90%,#ff70a6 98%,transparent),radial-gradient(circle 5px at 30% 6%,#ff70a6 98%,transparent),
+ radial-gradient(circle 4px at 55% 94%,#4cc9f0 98%,transparent),radial-gradient(circle 6px at 3% 55%,#ff70a6 98%,transparent),
+ radial-gradient(circle 4px at 97% 40%,#06d6a0 98%,transparent),radial-gradient(circle 5px at 68% 4%,#ffd166 98%,transparent)}
+.wrap{position:relative;z-index:1}
+h1{text-shadow:0 4px 0 rgba(0,0,0,.25)}
+.card{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.4);box-shadow:0 14px 34px rgba(0,0,0,.28)}
+button{box-shadow:0 6px 0 rgba(0,0,0,.28)}
+button:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.28)}
+button.big{background:linear-gradient(90deg,#ffd166,#ffb703)}
+button.big.sec{background:linear-gradient(90deg,#ffffff,#ffe5f1)}
+button.big.alt,button.alt{background:linear-gradient(90deg,#06d6a0,#00b4d8);color:#00302b}
+.modes button:nth-child(1){background:#ffd166}.modes button:nth-child(2){background:#ffc8dd}
+.modes button:nth-child(3){background:#a2d2ff}.modes button:nth-child(4){background:#caffbf}
+.modes button:nth-child(5){background:#e0aaff}.modes button:nth-child(6){background:#ffadad}
+.modes button.sec{opacity:.82}
+.player{background:rgba(0,0,0,.28);border-top:6px solid #ffd166}
+.player:nth-child(2){border-top-color:#ff70a6}.player:nth-child(3){border-top-color:#06d6a0}
+.player:nth-child(4){border-top-color:#4cc9f0}.player:nth-child(5){border-top-color:#e0aaff}
+.player:nth-child(6){border-top-color:#ff8c42}
+body.host .player .name{font-size:16px;white-space:normal;line-height:1.05;overflow:visible;text-overflow:clip}
+body.host p.pill{display:inline-block;align-self:center;background:#ffd166;color:#331a00;font-weight:800}
+body.host .opt:disabled{opacity:1;color:#222}
+body.host .opt.right{background:#7bf1a8;border:4px solid #06d6a0}
+.opt b{background:linear-gradient(135deg,#b83a7a,#f0762b)}
+.code{color:#ffd166;text-shadow:0 4px 0 rgba(0,0,0,.3)}
+/* foco del mando: amarillo grande, se ve desde el sofá */
+button:focus,input:focus,.pick:focus{outline:6px solid #ffd400 !important;outline-offset:3px;box-shadow:0 0 0 4px #2b1055,0 12px 30px rgba(0,0,0,.5);transform:scale(1.03);position:relative;z-index:3}
+.pick{transition:transform .12s}button{transition:transform .12s}
+.hint{text-align:center;opacity:.85;font-size:18px;margin-top:10px}
+.restart{display:block;margin:14px auto 0;background:transparent;color:#fff;border:2px solid rgba(255,255,255,.55);font-size:19px;padding:12px 22px}
+/* ===== TV / pantalla grande: todo en una pantalla, sin bajar ===== */
+@media(min-width:900px){
+ .wrap{max-width:1500px;padding:22px 36px}
+ h1{font-size:58px}.sub{font-size:25px}
+ button{font-size:25px;padding:18px 24px;min-height:64px}
+ .big{font-size:30px}.big small{font-size:21px;margin-top:4px}
+}
+body.host{height:100dvh;overflow:hidden}
+body.host .wrap{height:100dvh;max-width:1600px;padding:12px 30px 10px;display:flex;flex-direction:column}
+body.host h1{font-size:34px;margin:0 0 6px}
+body.host h2{font-size:30px;margin:4px 0}
+body.host .sub{font-size:24px}
+body.host .card{margin:0;padding:12px 18px}
+body.host .grid{grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:10px}
+body.host .player{padding:8px 4px}
+body.host .player img,body.host .avatar{width:52px;height:52px;border-width:4px}
+body.host .player .name{font-size:20px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.host .score,body.host .done,body.host .wait{font-size:19px}
+.lobby{display:grid;grid-template-columns:390px 1fr;gap:16px;flex:1;min-height:0}
+.lobby .qr img{width:206px;height:206px}
+.lobby .code{font-size:58px;line-height:1.05}
+.lobby .right{display:flex;flex-direction:column;gap:10px;min-height:0}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.modes button{margin:0;font-size:21px;padding:9px 8px;min-height:54px}
+.rounds{display:flex;gap:10px;justify-content:center;align-items:center}
+.rounds button{margin:0;min-width:92px;font-size:24px}
+.startbtn{font-size:30px !important;padding:13px 50px !important;min-height:66px}
+.stage{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px}
+.stage .grow{flex:1;display:flex;flex-direction:column;justify-content:center}
+body.host .opt{font-size:26px;padding:13px 20px;margin:7px 0}
+body.host .pill{font-size:20px}
+@media(min-width:1500px){
+ body.host h1{font-size:48px}body.host h2{font-size:42px}body.host .sub{font-size:29px}
+ .lobby{grid-template-columns:470px 1fr}.lobby .qr img{width:300px;height:300px}.lobby .code{font-size:82px}
+ body.host .player img,body.host .avatar{width:92px;height:92px}
+ .modes button{font-size:26px;min-height:72px}body.host .opt{font-size:32px}
+}
 @media(max-width:640px){.player img,.avatar{width:84px;height:84px}button{padding:14px}}
 </style></head><body><div class="wrap" id="app"></div>
 <script>
@@ -155,9 +230,17 @@ Mqtt.prototype.close=function(){
 
 /* ---------- estado general ---------- */
 var params=new URLSearchParams(location.search), sala=(params.get('sala')||'').toUpperCase();
-var app=$('app');
+var app=$('app');var VIEW='home';
+function setView(v){VIEW=v;document.body.className=(v=='host'?'host':'')}
+function restartApp(){
+ if(window.QHTV&&QHTV.restart){QHTV.restart();return}
+ var u=location.pathname+'?t='+Date.now();location.href=u;
+}
+var RESTART='<button class="restart" onclick="restartApp()">🔄 Reiniciar la aplicación y traer lo nuevo</button>';
+var HINT='<p class="hint">Mando: flechas para moverte · OK para elegir · Atrás para volver</p>';
 function home(){
- app.innerHTML='<h1>🎉 ¿Qué haría…?</h1><p class="sub">El juego de la familia</p><div class="card center"><button class="big" onclick="tvLobby()">📺 Modo TV<small style="display:block;font-weight:400">La tele enseña el código y cada uno contesta con su móvil o tablet</small></button><button class="big sec" onclick="singleSetup()">📱 Un móvil para todos<small style="display:block;font-weight:400">Como hasta ahora, pasando el móvil</small></button><button class="big alt" onclick="joinScreen()">🙋 Entrar con un código</button></div>';
+ setView('home');try{if(H&&H.mq)H.mq.close()}catch(e){}H=null;
+ app.innerHTML='<h1>🎉 ¿Qué haría…?</h1><p class="sub">El juego de la familia</p><div class="card center"><button class="big" data-focus="1" data-fkey="tv" onclick="tvLobby()">📺 Modo TV<small style="display:block;font-weight:400">La tele enseña el código y cada uno contesta con su móvil o tablet</small></button><button class="big sec" data-fkey="single" onclick="singleSetup()">📱 Un móvil para todos<small style="display:block;font-weight:400">Como hasta ahora, pasando el móvil</small></button><button class="big alt" data-fkey="join" onclick="joinScreen()">🙋 Entrar con un código</button>'+RESTART+HINT+'</div>';
 }
 /* ---------- MODO TV (anfitrión) ---------- */
 var H=null;
@@ -189,7 +272,7 @@ function sendPrivate(key){
  if((H.phase=='impword'||H.phase=='impvote'))priv(key,{type:'secret',word:key==H.impostor?null:H.word,category:H.category});
  if(H.phase=='impguess'&&key==H.impostor)priv(key,{type:'impoptions',options:H.impOptions});
 }
-function setMode(m){H.mode=m;broadcast();renderHost()} function setRounds(r){H.rounds=r;renderHost()}
+function setMode(m){KEEP_FOCUS='mode-'+m;H.mode=m;broadcast();renderHost()} function setRounds(r){KEEP_FOCUS='rounds-'+r;H.rounds=r;renderHost()}
 function startGame(){if(H.players.length<3)return;H.round=0;H.scores={};H.players.forEach(function(p){H.scores[p.key]=0});nextRound()}
 function nextRound(){
  H.round++;H.guesses={};H.votes={};H.truth=null;
@@ -217,37 +300,41 @@ function checkVotes(){if(Object.keys(H.votes).length<H.players.length)return;
  }else{H.scores[H.impostor]+=2;H.phase='impreveal';broadcast()}
 }
 function renderHost(){
- if(!H)return;var url=location.origin+location.pathname+'?sala='+H.code;
+ if(!H)return;setView('host');
+ var url=location.origin+location.pathname+'?sala='+H.code;
  var head='<h1>🎉 ¿Qué haría…?</h1>';
  if(H.phase=='lobby'){
-  app.innerHTML=head+'<div class="card center"><p class="sub">Escanead con el móvil o la tablet y elegid vuestro avatar</p><div class="qr"><img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data='+encodeURIComponent(url)+'" alt="QR"></div><div class="code">'+H.code+'</div><p class="sub">'+esc(url)+'</p></div>'
-  +'<div class="card"><h2>Jugadores ('+H.players.length+')</h2>'+(H.players.length?playersHtml(H.players):'<p class="sub">Esperando a que entréis…</p>')+'</div>'
-  +'<div class="card center"><h2>Modo</h2>'+MODES.map(function(m){return '<button class="'+(H.mode==m[0]?'':'sec')+'" onclick="setMode(\''+m[0]+'\')">'+m[1]+'</button>'}).join('')
-  +'<h2>Rondas</h2>'+[6,12,18].map(function(r){return '<button class="'+(H.rounds==r?'':'sec')+'" onclick="setRounds('+r+')">'+r+'</button>'}).join('')
-  +'<p><button class="alt" '+(H.players.length<3?'disabled':'')+' onclick="startGame()">▶ Empezar</button></p><p class="sub">Hacen falta al menos 3 jugadores</p></div>';
+  app.innerHTML=head+'<div class="lobby">'
+  +'<div class="card center"><p class="sub" style="margin:4px 0 10px">Escanead con el móvil o la tablet y elegid vuestro avatar</p><div class="qr"><img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data='+encodeURIComponent(url)+'" alt="QR"></div><div class="code">'+H.code+'</div><p class="sub" style="font-size:19px;margin:2px 0">o entrad con este código</p>'+RESTART+'</div>'
+  +'<div class="right"><div class="card"><h2>Jugadores ('+H.players.length+')</h2>'+(H.players.length?playersHtml(H.players):'<p class="sub">Esperando a que entréis…</p>')+'</div>'
+  +'<div class="card center"><h2>Modo</h2><div class="modes">'+MODES.map(function(m){return '<button class="'+(H.mode==m[0]?'':'sec')+'" data-fkey="mode-'+m[0]+'" onclick="setMode(\''+m[0]+'\')">'+(H.mode==m[0]?'✓ ':'')+m[1]+'</button>'}).join('')+'</div>'
+  +'<h2>Rondas</h2><div class="rounds">'+[6,12,18].map(function(r){return '<button class="'+(H.rounds==r?'':'sec')+'" data-fkey="rounds-'+r+'" onclick="setRounds('+r+')">'+(H.rounds==r?'✓ ':'')+r+'</button>'}).join('')+'</div>'
+  +'<p style="margin:12px 0 2px"><button class="alt startbtn" data-focus="1" data-fkey="start" '+(H.players.length<3?'disabled':'')+' onclick="startGame()">▶ Empezar</button></p>'
+  +(H.players.length<3?'<p class="sub" style="font-size:20px;margin:2px">Hacen falta al menos 3 jugadores</p>':'')
+  +'</div></div></div>';
  }else if(H.phase=='guess'||H.phase=='truth'){
   var t=H.players.filter(function(p){return p.key==H.target})[0];
-  app.innerHTML=head+'<div class="card center"><p class="pill">Ronda '+H.round+' de '+H.rounds+'</p><h2>Se habla de…</h2><img class="avatar" src="'+AV[t.key]+'"><h2>'+esc(t.name)+'</h2><p class="sub">'+(H.phase=='guess'?'Los demás contestáis en vuestro móvil. '+esc(t.name)+' todavía no sabe la pregunta.':'Todos han contestado. Ahora '+esc(t.name)+' marca en su móvil lo que haría de verdad.')+'</p></div><div class="card">'+playersHtml(H.players,function(p){return p.key==H.target?'<div class="wait">🤫 esperando</div>':(H.guesses[p.key]!=null?'<div class="done">✅ ya ha contestado</div>':'<div class="wait">pensando…</div>')})+'</div>';
+  app.innerHTML=head+'<div class="stage"><div class="card center grow"><p class="pill">Ronda '+H.round+' de '+H.rounds+'</p><h2>Se habla de…</h2><div><img class="avatar" style="width:118px;height:118px" src="'+AV[t.key]+'"></div><h2>'+esc(t.name)+'</h2><p class="sub">'+(H.phase=='guess'?'Los demás contestáis en vuestro móvil. '+esc(t.name)+' todavía no sabe la pregunta.':'Todos han contestado. Ahora '+esc(t.name)+' marca en su móvil lo que haría de verdad.')+'</p></div><div class="card">'+playersHtml(H.players,function(p){return p.key==H.target?'<div class="wait">🤫 esperando</div>':(H.guesses[p.key]!=null?'<div class="done">✅ ya ha contestado</div>':'<div class="wait">pensando…</div>')})+'</div></div>';
  }else if(H.phase=='reveal'){
   var t2=H.players.filter(function(p){return p.key==H.target})[0];
-  app.innerHTML=head+'<div class="card"><p class="pill">Ronda '+H.round+' de '+H.rounds+'</p><h2>'+esc(H.q.stem)+'</h2>'+H.q.options.map(function(o,i){var who=H.players.filter(function(p){return H.guesses[p.key]==i}).map(function(p){return p.name}).join(', ');return '<button class="opt '+(i==H.truth?'right':'')+'" disabled><b>'+'ABC'[i]+'</b>'+esc(o)+(i==H.truth?' ✅ lo que haría '+esc(t2.name):'')+(who?'<small style="display:block">Dijeron esto: '+esc(who)+'</small>':'')+'</button>'}).join('')
-  +playersHtml(H.players,function(p){return '<div class="score">⭐ '+(H.scores[p.key]||0)+'</div>'})+'<p class="center"><button class="alt" onclick="nextRound()">Siguiente ronda ▶</button></p></div>';
+  app.innerHTML=head+'<div class="stage"><div class="card grow"><p class="pill">Ronda '+H.round+' de '+H.rounds+'</p><h2>'+esc(H.q.stem)+'</h2>'+H.q.options.map(function(o,i){var who=H.players.filter(function(p){return H.guesses[p.key]==i}).map(function(p){return p.name}).join(', ');return '<button class="opt '+(i==H.truth?'right':'')+'" disabled><b>'+'ABC'[i]+'</b>'+esc(o)+(i==H.truth?' ✅ lo que haría '+esc(t2.name):'')+(who?'<small style="display:block;font-size:19px">Dijeron esto: '+esc(who)+'</small>':'')+'</button>'}).join('')
+  +playersHtml(H.players,function(p){return '<div class="score">⭐ '+(H.scores[p.key]||0)+'</div>'})+'<p class="center" style="margin:8px 0 0"><button class="alt startbtn" data-focus="1" data-fkey="next" onclick="nextRound()">Siguiente ronda ▶</button></p></div></div>';
  }else if(H.phase=='impword'){
   var st=H.players.filter(function(p){return p.key==H.starter})[0];
-  app.innerHTML=head+'<div class="card center"><p class="pill">Ronda '+H.round+' de '+H.rounds+'</p><h2>🕵️ El impostor</h2><p class="sub">Categoría: <b>'+esc(H.category)+'</b></p><p class="sub">Mirad vuestro móvil en secreto. Empieza hablando <b>'+esc(st.name)+'</b>: decid una pista por turnos sin decir la palabra.</p><button class="alt" onclick="startVote()">A votar 🗳️</button></div><div class="card">'+playersHtml(H.players)+'</div>';
+  app.innerHTML=head+'<div class="stage"><div class="card center grow"><p class="pill">Ronda '+H.round+' de '+H.rounds+'</p><h2>🕵️ El impostor</h2><p class="sub">Categoría: <b>'+esc(H.category)+'</b></p><p class="sub">Mirad vuestro móvil en secreto. Empieza hablando <b>'+esc(st.name)+'</b>: decid una pista por turnos sin decir la palabra.</p><p><button class="alt startbtn" data-focus="1" data-fkey="vote" onclick="startVote()">A votar 🗳️</button></p></div><div class="card">'+playersHtml(H.players)+'</div></div>';
  }else if(H.phase=='impvote'){
-  app.innerHTML=head+'<div class="card center"><h2>🗳️ Votad en vuestro móvil</h2><p class="sub">¿Quién es el impostor?</p></div><div class="card">'+playersHtml(H.players,function(p){return H.votes[p.key]?'<div class="done">✅ ya ha votado</div>':'<div class="wait">votando…</div>'})+'</div>';
+  app.innerHTML=head+'<div class="stage"><div class="card center grow"><h2>🗳️ Votad en vuestro móvil</h2><p class="sub">¿Quién es el impostor?</p></div><div class="card">'+playersHtml(H.players,function(p){return H.votes[p.key]?'<div class="done">✅ ya ha votado</div>':'<div class="wait">votando…</div>'})+'</div></div>';
  }else if(H.phase=='impguess'||H.phase=='impreveal'){
   var imp=H.players.filter(function(p){return p.key==H.impostor})[0];
-  app.innerHTML=head+'<div class="card center"><h2>'+(H.caught?'🎉 ¡Impostor descubierto!':'😈 ¡El impostor se ha escapado!')+'</h2><img class="avatar" src="'+AV[imp.key]+'"><h2>'+esc(imp.name)+'</h2><p class="sub">La palabra era <b>'+esc(H.word)+'</b></p>'+(H.phase=='impguess'?'<p class="sub">'+esc(imp.name)+' puede robar 2 puntos si acierta la palabra en su móvil…</p>':'<p><button class="alt" onclick="nextRound()">Siguiente ronda ▶</button></p>')+'</div><div class="card">'+playersHtml(H.players,function(p){return '<div class="score">⭐ '+(H.scores[p.key]||0)+'</div>'})+'</div>';
+  app.innerHTML=head+'<div class="stage"><div class="card center grow"><h2>'+(H.caught?'🎉 ¡Impostor descubierto!':'😈 ¡El impostor se ha escapado!')+'</h2><div><img class="avatar" style="width:112px;height:112px" src="'+AV[imp.key]+'"></div><h2>'+esc(imp.name)+'</h2><p class="sub">La palabra era <b>'+esc(H.word)+'</b></p>'+(H.phase=='impguess'?'<p class="sub">'+esc(imp.name)+' puede robar 2 puntos si acierta la palabra en su móvil…</p>':'<p><button class="alt startbtn" data-focus="1" data-fkey="next" onclick="nextRound()">Siguiente ronda ▶</button></p>')+'</div><div class="card">'+playersHtml(H.players,function(p){return '<div class="score">⭐ '+(H.scores[p.key]||0)+'</div>'})+'</div></div>';
  }else if(H.phase=='final'){
   var sorted=H.players.slice().sort(function(a,b){return H.scores[b.key]-H.scores[a.key]});
-  app.innerHTML=head+'<div class="card center"><h2>🏆 Final</h2>'+playersHtml(sorted,function(p){return '<div class="score">⭐ '+(H.scores[p.key]||0)+'</div>'})+'<p><button class="alt" onclick="startGame()">Otra partida</button> <button class="sec" onclick="H.phase=\'lobby\';broadcast();renderHost()">Cambiar modo</button></p></div>';
+  app.innerHTML=head+'<div class="stage"><div class="card center grow"><h2>🏆 Final</h2>'+playersHtml(sorted,function(p){return '<div class="score">⭐ '+(H.scores[p.key]||0)+'</div>'})+'<p><button class="alt startbtn" data-focus="1" data-fkey="again" onclick="startGame()">Otra partida</button> <button class="sec" data-fkey="change" onclick="H.phase=\'lobby\';broadcast();renderHost()">Cambiar modo</button></p>'+RESTART+'</div></div>';
  }
 }
 /* ---------- MÓVIL QUE ENTRA ---------- */
 var P={code:sala,key:localStorage.getItem('qhtv-key')||'',name:'',state:null,secret:null,q:null,truthq:null,impOptions:null,answered:false};
-function joinScreen(){
+function joinScreen(){setView('phone');
  app.innerHTML='<h1>🙋 Entrar al juego</h1><div class="card center"><p class="sub">Escribe el código de la TV</p><input id="code" maxlength="6" style="text-transform:uppercase" value="'+esc(P.code)+'"><p><button class="alt" onclick="connectPhone(document.getElementById(\'code\').value.toUpperCase())">Entrar</button></p></div>';
 }
 function connectPhone(code){
@@ -273,7 +360,7 @@ function chooseAvatar(key){
  setTimeout(hello,400);renderPhone();
 }
 function sendPhone(type,value){P.answered=true;P.mq.publish('qhtv/'+P.code+'/ph',JSON.stringify({type:type,key:P.key,value:value}));renderPhone()}
-function renderPhone(){
+function renderPhone(){setView('phone');
  var s=P.state;
  if(!s||!P.key||!s.players.some(function(p){return p.key==P.key})){
   var taken=s?s.players.map(function(p){return p.key}):[];
@@ -310,7 +397,7 @@ function renderPhone(){
 }
 /* ---------- UN MÓVIL PARA TODOS ---------- */
 var S={sel:[],mode:'queharia',rounds:6};
-function singleSetup(){
+function singleSetup(){setView('single');
  app.innerHTML='<h1>📱 Un móvil para todos</h1><p class="sub">Tocad quién juega (mínimo 3)</p><div class="grid">'+PLAYERS.map(function(p){return '<div class="pick '+(S.sel.indexOf(p[0])>=0?'sel':'')+'" onclick="toggleSel(\''+p[0]+'\')"><img src="'+AV[p[0]]+'"><div><b>'+p[1]+'</b></div></div>'}).join('')+'</div><div class="card center"><h2>Modo</h2>'+MODES.map(function(m){return '<button class="'+(S.mode==m[0]?'':'sec')+'" onclick="S.mode=\''+m[0]+'\';singleSetup()">'+m[1]+'</button>'}).join('')+'<h2>Rondas</h2>'+[6,12,18].map(function(r){return '<button class="'+(S.rounds==r?'':'sec')+'" onclick="S.rounds='+r+';singleSetup()">'+r+'</button>'}).join('')+'<p><button class="alt" '+(S.sel.length<3?'disabled':'')+' onclick="singleStart()">▶ Empezar</button> <button class="sec" onclick="home()">Volver</button></p></div>';
 }
 function toggleSel(k){var i=S.sel.indexOf(k);if(i>=0)S.sel.splice(i,1);else S.sel.push(k);singleSetup()}
@@ -340,13 +427,76 @@ function singleVote(k){S.votes[S.players[S.idx].key]=k;S.idx++;if(S.idx<S.player
  var imp=S.players.filter(function(p){return p.key==S.impostor})[0];
  app.innerHTML='<div class="card center"><h2>'+(caught?'🎉 ¡Impostor descubierto!':'😈 ¡Se ha escapado!')+'</h2><img class="avatar" src="'+AV[imp.key]+'"><h2>'+esc(imp.name)+'</h2><p class="sub">La palabra era <b>'+esc(S.word)+'</b></p>'+playersHtml(S.players,function(p){return '<div>⭐ '+p.score+'</div>'})+'<p><button class="alt" onclick="singleNext()">Siguiente ronda ▶</button></p></div>';
 }
-/* mando TV: flechas mueven el foco */
-document.addEventListener('keydown',function(e){
- if(!['ArrowDown','ArrowRight','ArrowUp','ArrowLeft'].indexOf(e.key)+1)return;
- var els=[].slice.call(document.querySelectorAll('button:not(:disabled),input,.pick')).filter(function(x){return x.offsetParent});
- if(!els.length)return;var i=els.indexOf(document.activeElement);
- var n=(e.key=='ArrowDown'||e.key=='ArrowRight')?i+1:i-1;if(n<0)n=els.length-1;if(n>=els.length)n=0;
- els[n].focus();e.preventDefault();
+/* ===== mando de la TV: flechas, OK y atrás, sin ratón ===== */
+window.__qhNav=1;
+var lastFkey=null;var KEEP_FOCUS=null;
+function focusables(){
+ return [].slice.call(document.querySelectorAll('button:not(:disabled),input,.pick'))
+  .filter(function(x){var r=x.getBoundingClientRect();return r.width>0&&r.height>0&&x.offsetParent!==null&&!x.classList.contains('taken')});
+}
+function focusEl(x){if(!x)return;try{x.focus({preventScroll:true})}catch(e){x.focus()}
+ try{x.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'})}catch(e){}}
+function focusPrimary(){
+ var list=focusables();if(!list.length)return;
+ var again=KEEP_FOCUS&&list.filter(function(x){return x.getAttribute('data-fkey')==KEEP_FOCUS})[0];KEEP_FOCUS=null;
+ var main=list.filter(function(x){return x.getAttribute('data-focus')})[0];
+ var mode=list.filter(function(x){return x.getAttribute('data-fkey')=='mode-queharia'})[0];
+ var notRestart=list.filter(function(x){return !x.classList.contains('restart')})[0];
+ focusEl(again||main||mode||notRestart||list[0]);
+}
+document.addEventListener('focusin',function(e){
+ var k=e.target&&e.target.getAttribute&&e.target.getAttribute('data-fkey');
+ if(k)lastFkey=k;
 });
+/* al cambiar de pantalla el foco no se pierde: vuelve al mismo botón
+   si sigue ahí (modo/rondas) o al botón principal de la pantalla */
+new MutationObserver(function(){
+ var a=document.activeElement;
+ if(!a||a===document.body||!document.contains(a)||a.disabled){
+  focusables().forEach(function(x){if(x.classList.contains('pick')&&!x.hasAttribute('tabindex'))x.setAttribute('tabindex','0')});
+  setTimeout(focusPrimary,20);
+ }
+}).observe(app,{childList:true,subtree:true});
+function moveFocus(dir){
+ var list=focusables();if(!list.length)return;
+ var a=document.activeElement,i=list.indexOf(a);
+ if(i<0){focusPrimary();return}
+ var ar=a.getBoundingClientRect(),ax=ar.left+ar.width/2,ay=ar.top+ar.height/2;
+ var best=null,bestScore=1e18;
+ list.forEach(function(x){
+  if(x===a)return;
+  var r=x.getBoundingClientRect(),dx=(r.left+r.width/2)-ax,dy=(r.top+r.height/2)-ay;
+  var primary,secondary;
+  if(dir=='ArrowRight'){if(dx<=8)return;primary=dx;secondary=Math.abs(dy)}
+  else if(dir=='ArrowLeft'){if(dx>=-8)return;primary=-dx;secondary=Math.abs(dy)}
+  else if(dir=='ArrowDown'){if(dy<=8)return;primary=dy;secondary=Math.abs(dx)}
+  else{if(dy>=-8)return;primary=-dy;secondary=Math.abs(dx)}
+  var overlap=(dir=='ArrowLeft'||dir=='ArrowRight')
+   ?(r.top<ar.bottom-4&&r.bottom>ar.top+4):(r.left<ar.right-4&&r.right>ar.left+4);
+  var score=primary+secondary*2.2-(overlap?120:0);
+  if(score<bestScore){bestScore=score;best=x}
+ });
+ if(best)focusEl(best); /* en el borde se queda: nada de saltos al otro lado */
+}
+window.__back=function(){
+ if(VIEW=='host'&&H&&H.phase!='lobby'){H.phase='lobby';broadcast();renderHost();return true}
+ if(VIEW!='home'){home();return true}
+ return false; /* en el inicio, atrás sale de la aplicación */
+};
+document.addEventListener('keydown',function(e){
+ var a=document.activeElement;
+ if(['ArrowDown','ArrowRight','ArrowUp','ArrowLeft'].indexOf(e.key)>=0){
+  if(a&&a.tagName=='INPUT'&&(e.key=='ArrowLeft'||e.key=='ArrowRight'))return;
+  e.preventDefault();moveFocus(e.key);
+ }else if(e.key=='Enter'||e.key==' '){
+  if(a&&a.tagName!='INPUT'&&a.click&&(a.tagName=='BUTTON'||(a.classList&&a.classList.contains('pick')))){
+   e.preventDefault();a.click();
+  }
+ }else if(e.key=='Escape'||e.key=='Backspace'||e.key=='BrowserBack'||e.key=='GoBack'){
+  if(a&&a.tagName=='INPUT'&&e.key=='Backspace')return;
+  if(window.__back())e.preventDefault();
+ }
+},true);
+setTimeout(focusPrimary,80);
 if(sala)connectPhone(sala);else home();
 </script></body></html>
